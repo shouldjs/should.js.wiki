@@ -1,7 +1,6 @@
 IE9
 ===
-
-1. Some problems in boxing numeric integer values:
+Even if ie9 should support es5 it has some strange bug with boxing numeric integer values:
 
 ```
 (100).should.obj === 100 // false 
@@ -11,5 +10,5 @@ see [SO](http://stackoverflow.com/questions/7854948/strange-getter-behaviour-in-
 As only possible workaround for this - use `should` as function, instead of object getter.
 
 ```
-should(100).equal(100);
+Should(100).equal(100);
 ```
