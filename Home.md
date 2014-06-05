@@ -1,1 +1,74 @@
-Welcome to the should.js wiki!
+## Some common tips
+
+### When testing with async calls (promises, callbacks etc).
+
+ E.g. with mocha you should call `done` callback argument with or without error. With last version of mocha you can return promise and mocha will evaluate it.
+
+```js
+it('should call something', function test() {
+  library.asyncCall(function(err, result) {
+    should.fail(); 
+   // this probably will not be called because test finished as soon `test` function finished
+   // and assertion will look like not working
+  })
+})
+
+it('should call something2', function test(done) {
+  library.asyncCall(function(err, result) {
+    should.fail(); 
+   // in this case you will see test timeouts, again because done not called
+  })
+})
+
+it('should call something3', function test(done) {
+  library.asyncCall(function(err, result) {
+    should.fail(); 
+    done();
+   // that is it, done called and mocha will wait for it call
+  })
+})
+```
+
+With promises it is similar:
+```js
+// in this case again assertion will not happen because test will finished before .then callback called
+it('should call something', function test() {
+  library.asyncCall.then(function(result) {
+    should.fail(); 
+  })
+})
+
+// again you will see timeout
+it('should call something2', function test(done) {
+  library.asyncCall.then(function(result) {
+    should.fail(); 
+  })
+})
+
+// correct way
+it('should call something3', function test(done) {
+  //return required for promise evaluation
+  return library.asyncCall(function(err, result) {
+    should.fail(); 
+  }).then(function() { done() }, done);
+//first argument is wrapped `done` in case you return something in previous call
+})
+
+// correct way with last mocha
+it('should call something4', function test() {
+  //just return it and mocha will do rest
+  return library.asyncCall(function(err, result) {
+    should.fail(); 
+  })
+})
+```
+
+### Using `should` without getter
+
+When you call `require('should')`, `Object.prototype` extended with `should` getter. So
+```js
+var should = require('should');
+delete Object.prototype.should;
+
+//use should that was returned
+```
