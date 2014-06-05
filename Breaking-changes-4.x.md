@@ -1,9 +1,9 @@
-1. Http and jq assertions moved to separate repositories. This repo only contain assertions for should.js core that works nice in both browser and node.js.
+1. Http and jq assertions moved to separate repositories. This repo only contains assertions for should.js core that works nice in both browser and node.js.
 
 See [organization repositories](https://github.com/shouldjs).
 
-2. Removed `.include` and `.includeEql` as it old, obsoleted and can be easy replaces with other assertions.
+2. Removed `.include` and `.includeEql` as it old, obsoleted and can be easy replaced with other assertions.
 
 Generally you can replace `.include` and `.includeEql` with `.containEql`. 
 
-3. `.containDeep` now do not check array order. For old behaviour use `.containDeepOrdered`.
+3. `.containDeep` now does not check for array order. For old behaviour use `.containDeepOrdered`.
