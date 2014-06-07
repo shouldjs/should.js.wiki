@@ -93,4 +93,6 @@ Object.defineProperty(Object.prototype, 'must', {
   },
   enumerable: false 
 });
+
+({a :1)).must.have.property('a');
 ```
