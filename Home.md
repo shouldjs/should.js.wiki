@@ -72,3 +72,25 @@ delete Object.prototype.should;
 
 //use should that was returned
 ```
+
+### Confusing names
+
+If you think that `should` is confusing word for invoking it as a functions, you always can use others like assert, expect, must etc.
+```js
+var should = require('should');
+var assert = should, expect = should;
+
+assert.exist(null);
+
+expect({ a: 1}).to.have.property('a');
+```
+
+Or
+```js
+Object.defineProperty(Object.prototype, 'must', {
+  get: function() { 
+     return this.should;//or should(this);
+  },
+  enumerable: false 
+});
+```
