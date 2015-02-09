@@ -1,3 +1,17 @@
+# Changes for 5.x
+
+1. Old .eql implementation (that one used by node/iojs assert) and according `should.config` flag removed.
+
+  If you did some strange staff like comparing '19' and 19 use previous versions (or create Assertion#eql implementation that use old implementation - i do not think that i should spend time to allow users to shoot themselves in legs)
+
+2. Nested errors messages changed. If you do not make any tests that uses messages for assertions you are ok.
+
+3. Assertion#params#obj should be renamed to Assertion#params#actual (old one still accepted, but will be removed in 6.x)
+
+4. 
+
+# Changes for 4.x
+
 1. Http and jq assertions moved to separate repositories. This repo only contains assertions for should.js core that works nice in both browser and node.js.
 
  See [organization repositories](https://github.com/shouldjs).
