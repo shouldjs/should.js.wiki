@@ -1,6 +1,4 @@
-## Some common tips
-
-### When testing with async calls (promises, callbacks etc).
+# When testing with async calls (promises, callbacks etc).
 
  E.g. with mocha you should call `done` callback argument with or without error. With last version of mocha you can return promise and mocha will evaluate it.
 
@@ -63,7 +61,7 @@ it('should call something4', function test() {
 })
 ```
 
-### Using `should` without getter
+# Using `should` without getter
 
 When you call `require('should')`, `Object.prototype` extended with `should` getter. So
 ```js
@@ -73,7 +71,7 @@ delete Object.prototype.should;
 //use should that was returned
 ```
 
-### Confusing names
+# Confusing names
 
 If you think that `should` is confusing word for invoking it as a functions, you always can use others like assert, expect, must etc.
 ```js
@@ -95,4 +93,17 @@ Object.defineProperty(Object.prototype, 'must', {
 });
 
 ({a :1)).must.have.property('a');
+```
+
+# Use `should` as global function
+
+```
+Object.defineProperty(global, 'should', {
+  value: should
+});
+```
+or
+```
+global.should = require('should').noConflict();
+should.extend();
 ```
