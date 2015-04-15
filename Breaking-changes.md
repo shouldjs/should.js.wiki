@@ -1,3 +1,7 @@
+# Changes for 6.x
+
+1. .containDeep* does not check substrings anymore.
+
 # Changes for 5.x
 
 1. Old .eql implementation (that one used by node/iojs assert) and according `should.config` flag removed.
