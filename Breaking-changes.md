@@ -12,8 +12,6 @@
 
 3. Assertion#params#obj should be renamed to Assertion#params#actual (old one still accepted, but will be removed in 6.x)
 
-4. 
-
 # Changes for 4.x
 
 1. Http and jq assertions moved to separate repositories. This repo only contains assertions for should.js core that works nice in both browser and node.js.
