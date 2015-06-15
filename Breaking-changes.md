@@ -1,3 +1,16 @@
+# Changes for 7.x
+
+This release contains a lot of breaking changes. It could be good idea to do not migrate to it live code, but use it whenever you begin new project.
+
+1. **No more getters in assertions. No more false positives tests. No more compains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
+
+2. `.matchEach` and `.matchAny` use internally `.match` now (and accept everything that `.match` accepts). While tests not failed, but i am not sure that they cover 100%.
+
+3. Format of inspections sligtly changed to be more consistent where possible and to look like browser dev tools format.
+
+4. `should.type` result changed to be an object with 3 properties: .type, .cls, .sub. Each of them, in order they are written, specify any type as much and distinct as possible.
+
+
 # Changes for 6.x
 
 1. .containDeep* does not check substrings anymore.
