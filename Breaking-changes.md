@@ -4,6 +4,13 @@ This release contains a lot of breaking changes. It could be good idea to do not
 
 1. **No more getters in assertions. No more false positives tests. No more compains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
 
+```js
+//was
+a.should.be.true;
+//now
+a.should.be.true();
+```
+
 2. `.matchEach` and `.matchAny` use internally `.match` now (and accept everything that `.match` accepts). While tests not failed, but i am not sure that they cover 100%.
 
 3. Format of inspections sligtly changed to be more consistent where possible and to look like browser dev tools format.
