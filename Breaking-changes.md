@@ -2,14 +2,20 @@
 
 This release contains a lot of breaking changes. It could be good idea to do not migrate to it live code, but use it whenever you begin new project.
 
-1. **No more getters in assertions. No more false positives tests. No more compains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
+1. **No more getter assertions. No more false positives tests. No more compains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
 
-```js
-//was
-a.should.be.true;
-//now
-a.should.be.true();
-```
+ ```js
+ //was
+ a.should.be.true;
+ //now
+ a.should.be.true();
+ ```
+
+ What does it mean 'false positive test':
+ ```js
+ a.should.be.string;
+ ```
+ That assertions always passed as there is no .string getter and there is no way to check this (at least while Proxy not supported)
 
 2. `.matchEach` and `.matchAny` use internally `.match` now (and accept everything that `.match` accepts). While tests not failed, but i am not sure that they cover 100%.
 
