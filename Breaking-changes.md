@@ -1,8 +1,13 @@
+# Changes for 8.x
+
+1. `should-promised` merged to the `should`, that package now deprecated.
+2. Browser build now uses `window.should` as a main function (previous not changed, but assume deprecated).
+
 # Changes for 7.x
 
 This release contains a lot of breaking changes. It could be good idea to do not migrate to it live code, but use it whenever you begin new project.
 
-1. **No more getter assertions. No more false positives tests. No more compains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
+1. **No more getter assertions. No more false positives tests. No more complains of linters about unused expressions** To update existing code you will need to add `()` everywhere where was getter used. Previous attempt results to fix the false positives were removed.
 
  ```js
  //was
