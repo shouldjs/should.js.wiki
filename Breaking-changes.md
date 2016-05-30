@@ -1,3 +1,20 @@
+# Changes for 9.x
+
+1. Changes in package structure. You can break if you tried to call some specific files internally.
+2. All should modules now uses ^ as version specifier. Dropped node 0.6 support.
+3. Polished .eql config values. Now -0 and +0 assumed equal by default (if you need opposite set `should.config.plusZeroAndMinusZeroEqual = false`. Objects now checked for prototype equality. 
+If you did something like this:
+
+```js
+var a = { a: 10};
+var F = function() { a = 10; };
+var f = new F();
+f.should.be.eql(a); // will throw from now
+```
+
+You should use `.match` for cases above. If you still need old behaviour set `should.config.checkProtoEql = false`.
+
+
 # Changes for 8.x
 
 1. `should-promised` merged to the `should`, that package now deprecated.
