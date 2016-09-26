@@ -26,6 +26,25 @@ it('should call something3', function test(done) {
   })
 })
 ```
+In the last example above, if the assertion fails, [the test may still timeout](https://github.com/pouchdb/pouchdb/issues/1339#issuecomment-34739526).
+
+The assertion library throws an error and `done()` never gets called.
+
+Here is a fix:
+
+```js
+it('should call something4', function test(done) {
+  library.asyncCall(function(err, result) {
+    if (err) return done(err);
+    try {
+      should.fail(); // the assertion
+      return done(); // if the assertion passes, the done will be called
+    } catch (err2) { // here we catch an error which assertion throws when it fails
+      return done(err2); // we need to call done(err2) to finish the test which failed
+    }
+  })
+})
+```
 
 With promises it is similar:
 ```js
