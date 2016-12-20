@@ -1,3 +1,7 @@
+# Browsers/Node support
+
+Supported all actual node versions (LTS + Current). Browsers support is about last three versions of evergreen browsers and IE9+ (IE9 and IE10 with known engine bugs - See Known Bugs page).
+
 # When testing with async calls (promises, callbacks etc).
 
  E.g. with mocha you should call `done` callback argument with or without error. With last version of mocha you can return promise and mocha will evaluate it.
