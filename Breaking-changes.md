@@ -1,7 +1,7 @@
 # Changes for 11.x
 
 Alot of big internal changes. This can produce accidential breaking changes if test does not enough cover code.
-In assertions there is a one breaking change - .keys and .key. .keys now accepts object keys in form of rest arguments and .key change given object to object value for this key.
+In assertions there is a one breaking change - `.keys` and `.key`. `.keys` now accepts object keys in form of rest arguments and `.key` change given object to object value for this key. Also `.keys` now do not check all properties exactly, use `.only` modifier for this.
 
 # Changes for 10.x
 
